@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bibliothèque Personnelle & Sociale (Personal & Social Library)
 
-## Getting Started
+Bienvenue dans le projet de Bibliothèque Personnelle & Sociale. Cette application permet aux utilisateurs de gérer leurs lectures, de suivre leur progression, de participer à des challenges et de découvrir de nouveaux livres grâce à des recommandations intelligentes.
 
-First, run the development server:
+## Fonctionnalités Principales
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+*   **Architecture Moderne** : Next.js 14 avec App Router, Server Components et React Query.
+*   **Authentification** : Système complet via NextAuth.js (Google & Email).
+*   **Gestion de Bibliothèque** : Ajoutez des livres (via Google Books API), suivez votre lecture (pages lues, notes).
+*   **Gamification** : Système de badges, challenges et classement (Leaderboard) pour motiver la lecture.
+*   **Social** : Profils publics pour partager vos lectures terminées avec la communauté.
+*   **Intelligence Artificielle** : Recommandations de livres générées par IA (Simulation) basées sur vos goûts.
+*   **Performance** : Mise en cache avancée (Redis simulé) et optimisation des images.
+*   **Export de Données** : Exportez votre bibliothèque en CSV, JSON ou PDF.
+*   **PWA** : Application Web Progressive installable avec support hors ligne (Dexie.js).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Installation et Démarrage
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1.  **Cloner le dépôt** :
+    ```bash
+    git clone <votre-repo>
+    cd <dossier>
+    ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2.  **Installer les dépendances** :
+    ```bash
+    npm install
+    ```
 
-## Learn More
+3.  **Configurer l'environnement** :
+    Copiez `.env.example` vers `.env` (si disponible) et configurez les variables :
+    *   `DATABASE_URL` (PostgreSQL)
+    *   `NEXTAUTH_SECRET`
+    *   `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` (pour Auth)
+    *   `NEXT_PUBLIC_GOOGLE_BOOKS_API_KEY`
 
-To learn more about Next.js, take a look at the following resources:
+4.  **Préparer la base de données** :
+    ```bash
+    npx prisma migrate dev
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5.  **Lancer le serveur de développement** :
+    ```bash
+    npm run dev
+    ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tests
 
-## Deploy on Vercel
+Le projet inclut une suite de tests complète (Unitaire, Intégration, E2E).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+*   Lancer les tests unitaires et d'intégration : `npm run test` (via Vitest)
+*   Lancer les tests E2E : `npx playwright test`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Documentation API
+
+Une documentation Swagger complète est disponible à l'adresse `/api-doc` une fois l'application lancée.
+
+## Stack Technique
+
+*   **Frontend** : React 18, Tailwind CSS, Lucide Icons
+*   **Backend** : Next.js API Routes, Prisma ORM
+*   **Base de Données** : PostgreSQL
+*   **Cache** : Redis (Simulé en mémoire pour cette version)
+*   **CI/CD** : GitHub Actions
+
+## Auteur
+
+Développé par [Votre Nom/Agent] pour le projet "Personal & Social Library".
